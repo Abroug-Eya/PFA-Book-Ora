@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded runtime files (PDFs, covers)
+ISSAT_LIB/Back_end/uploads/*
+!ISSAT_LIB/Back_end/uploads/.gitkeep
+
+# Editor / IDE settings
+.vscode/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
