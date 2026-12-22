@@ -3,138 +3,138 @@
 ![Node.js](https://img.shields.io/badge/Node.js-Express%205-339933?logo=node.js&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JS-E34F26?logo=html5&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![License](https://img.shields.io/badge/Licence-MIT-blue.svg)
 
-A full-stack academic library management and student productivity platform built for the **ISSAT Kasserine** community. **BOOK-ORA (ISSAT-BIB)** brings together a digital book catalog, borrowing workflows, an interactive book assistant, a gamified community forum, a study planner, and an administrative dashboard.
-
----
-
-## Features
-
-### Student & Professor Portal (`ISSAT_LIB/Front_end/User`)
-- **Authentication & Profiles**: Role-based registration (`student` / `professor`), login, profile management, password updates, and email OTP password reset via Nodemailer.
-- **Digital Library & Uploads**: Browse approved books by category, view book details, borrow and return books, and submit new books/PDFs for admin review.
-- **Chat-Ora Assistant**: Interactive book assistant (`BIB Assistant`) supporting catalog search, availability checks, category/mood recommendations, author lookups, reading-time estimates, and quizzes.
-- **Community Hub**: Publish posts, write nested replies, view community statistics, and earn contributor points on the leaderboard.
-- **Study Planner**: Manage tasks, notes, study sessions & streaks, reading goals, and calendar events (with `localStorage` fallback when offline).
-
-### Admin Dashboard (`ISSAT_LIB/Front_end/Admin`)
-- **Submission Moderation**: Live pending-approval notifications to approve or reject user-submitted books.
-- **Collection & Loan Management**: Add or delete books, monitor active borrows and return history, view analytics charts, and manage user accounts.
+Plateforme académique complète de gestion de bibliothèque et de productivité étudiante conçue pour la communauté de l'**ISSAT Kasserine**. **BOOK-ORA (ISSAT-BIB)** réunit un catalogue de livres numériques, un système d'emprunt, un assistant interactif, un forum communautaire gamifié, un planificateur d'études et un tableau de bord d'administration.
 
 ---
 
-## Tech Stack
+## Fonctionnalités
 
-| Layer | Technologies |
+### Portail Étudiant & Enseignant (`ISSAT_LIB/Front_end/User`)
+- **Authentification & Profil** : Inscription selon le rôle (`student` / `professor`), connexion, gestion du profil, changement de mot de passe et réinitialisation par code OTP envoyé par e-mail via Nodemailer.
+- **Bibliothèque Numérique & Dépôts** : Parcours des livres approuvés par catégorie, consultation des fiches détaillées, emprunt/retour de livres et soumission de nouveaux ouvrages/PDF pour validation par l'administrateur.
+- **Assistant Chat-Ora** : Assistant interactif (`BIB Assistant`) permettant de rechercher dans le catalogue, vérifier la disponibilité des livres, obtenir des recommandations par catégorie ou humeur, consulter des informations sur les auteurs, estimer le temps de lecture et lancer des quiz.
+- **Espace Communautaire** : Publication de messages, réponses imbriquées, statistiques de la communauté et classement (leaderboard) basé sur le score des contributeurs.
+- **Planificateur d'Études (Planning)** : Suivi des tâches, notes rapides, sessions d'étude et séries (streaks), objectifs de lecture et calendrier d'événements (avec sauvegarde `localStorage` en mode hors ligne).
+
+### Tableau de Bord Administrateur (`ISSAT_LIB/Front_end/Admin`)
+- **Modération des Soumissions** : Notifications en temps réel pour les livres en attente et validation ou rejet des propositions.
+- **Gestion du Catalogue & des Utilisateurs** : Ajout et suppression de livres, suivi des emprunts actifs et de l'historique des retours, graphiques analytiques et gestion des comptes utilisateurs.
+
+---
+
+## Stack Technique
+
+| Couche | Technologies |
 | :--- | :--- |
-| **Backend** | Node.js, Express 5, Mongoose, Multer, Bcryptjs, Nodemailer, dotenv, CORS |
-| **Database** | MongoDB |
-| **Frontend** | HTML5, CSS3, Vanilla JavaScript |
-| **Testing** | Python, Selenium (`test_login.py`) |
+| **Back-end** | Node.js, Express 5, Mongoose, Multer, Bcryptjs, Nodemailer, dotenv, CORS |
+| **Base de données** | MongoDB |
+| **Front-end** | HTML5, CSS3, JavaScript (Vanilla) |
+| **Tests** | Python, Selenium (`test_login.py`) |
 
 ---
 
-## Project Structure
+## Structure du Projet
 
 ```text
 PFA-Book-Ora/
 ├── ISSAT_LIB/
 │   ├── Back_end/
-│   │   ├── middleware/        # Session auth helpers
-│   │   ├── uploads/           # Uploaded covers & PDFs (git-ignored)
-│   │   ├── .env.example       # Environment variable template
-│   │   ├── Auth.js            # Auth, profile, user management & OTP email routes
-│   │   ├── BookRoutes.js      # Book listing, upload & delete routes
-│   │   ├── BorrowRoutes.js    # Borrow & return workflow routes
-│   │   ├── Communityroutes.js # Community posts, replies & leaderboard routes
-│   │   ├── notification.js    # Admin pending approvals & notifications
-│   │   ├── plannerroutes.js   # Study planner routes
-│   │   ├── seedBooks.js       # Initial catalog seed script
-│   │   └── server.js          # Express entry point & MongoDB connection
+│   │   ├── middleware/        # Middlewares d'authentification par session
+│   │   ├── uploads/           # Couvertures et PDF uploadés (ignorés par Git)
+│   │   ├── .env.example       # Modèle des variables d'environnement
+│   │   ├── Auth.js            # Routes d'auth, profil, gestion utilisateurs et OTP e-mail
+│   │   ├── BookRoutes.js      # Routes catalogue, upload et suppression de livres
+│   │   ├── BorrowRoutes.js    # Routes d'emprunt et de retour
+│   │   ├── Communityroutes.js # Routes publications, réponses et classement
+│   │   ├── notification.js    # Notifications et approbation admin des livres
+│   │   ├── plannerroutes.js   # Routes du planificateur d'études
+│   │   ├── seedBooks.js       # Script d'initialisation du catalogue
+│   │   └── server.js          # Point d'entrée Express et connexion MongoDB
 │   └── Front_end/
-│       ├── Admin/             # Admin dashboard (HTML, CSS, JS, assets)
-│       └── User/              # Student/Professor portal (HTML, CSS, JS, assets)
-├── test_login.py              # Selenium UI test suite for login
-├── LICENSE                    # MIT License
+│       ├── Admin/             # Interface administrateur (HTML, CSS, JS, images)
+│       └── User/              # Portail utilisateur (HTML, CSS, JS, images)
+├── test_login.py              # Suite de tests UI Selenium pour la connexion
+├── LICENSE                    # Licence MIT
 └── .gitignore
 ```
 
 ---
 
-## API Overview
+## Aperçu de l'API
 
-| Base Path | Purpose |
+| Préfixe | Rôle |
 | :--- | :--- |
-| `/api` | Registration, login, profile updates, password reset OTP, and user management |
-| `/books` | Approved catalog, admin book list, user uploads, and file submission |
-| `/borrows` | Borrowing, returning, book status, and user borrow history |
-| `/admin` | Pending book notifications, approvals, and rejections |
-| `/community` | Posts, nested replies, community stats, and leaderboard |
+| `/api` | Inscription, connexion, mise à jour du profil, OTP mot de passe oublié et gestion des utilisateurs |
+| `/books` | Catalogue approuvé, liste complète admin, dépôts utilisateurs et soumission de fichiers |
+| `/borrows` | Emprunts, retours, statut d'un livre et historique par utilisateur |
+| `/admin` | Notifications de livres en attente, approbation et rejet |
+| `/community` | Publications, réponses imbriquées, statistiques et classement |
 
 ---
 
-## Getting Started
+## Installation et Démarrage
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- [MongoDB](https://www.mongodb.com/) running locally or a MongoDB Atlas URI
+### Prérequis
+- [Node.js](https://nodejs.org/) (v18+ recommandé)
+- [MongoDB](https://www.mongodb.com/) en local ou une URI MongoDB Atlas
 
-### Installation & Setup
-1. **Clone the repository**
+### Configuration et lancement
+1. **Cloner le dépôt**
    ```bash
    git clone https://github.com/Abroug-Eya/PFA-Book-Ora.git
    cd PFA-Book-Ora/ISSAT_LIB/Back_end
    ```
 
-2. **Install dependencies**
+2. **Installer les dépendances**
    ```bash
    npm install
    ```
 
-3. **Configure environment variables**
+3. **Configurer les variables d'environnement**
    ```bash
    cp .env.example .env
    ```
-   Edit `.env` with your `MONGO_URI`, `PORT` (default `3000`), and optional SMTP settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) for welcome and OTP emails.
+   Renseignez `.env` avec votre `MONGO_URI`, `PORT` (`3000` par défaut) et, si besoin, vos identifiants SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) pour l'envoi des e-mails de bienvenue et de code OTP.
 
-4. **Seed the initial book catalog (optional)**
+4. **Initialiser le catalogue de livres (optionnel)**
    ```bash
    node seedBooks.js
    ```
 
-5. **Start the server**
+5. **Démarrer le serveur**
    ```bash
    npm start
    ```
-   Open `http://localhost:3000/User/html/login.html` in your browser.
+   Ouvrez ensuite `http://localhost:3000/User/html/login.html` dans votre navigateur.
 
 ---
 
-## Running Login UI Tests (Optional)
+## Exécution des Tests UI de Connexion (Optionnel)
 
 ```bash
 pip install selenium webdriver-manager
 python test_login.py
 ```
 
-Configure `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` environment variables before running to test valid login against your running instance.
+Définissez les variables d'environnement `BASE_URL`, `TEST_USERNAME` et `TEST_PASSWORD` avant l'exécution pour tester la connexion valide sur votre instance locale.
 
 ---
 
-## Team
+## Équipe
 
-Built by students of **ISSAT Kasserine**:
-- **Elies** — Full Stack Developer
-- **Dhia** — Full Stack Developer
-- **Eya** — Front-end Developer
-- **Achref** — Frontend Developer
-- **Amin** — Front-end Developer
-- **Louay** — Front-end Developer
+Projet réalisé par des étudiants de l'**ISSAT Kasserine** :
+- **Elies** — Développeur Full Stack
+- **Dhia** — Développeur Full Stack
+- **Eya** — Développeuse Front-end
+- **Achref** — Développeur Front-end
+- **Amin** — Développeur Front-end
+- **Louay** — Développeur Front-end
 - **Yakin** — Conception
 
 ---
 
-## License
+## Licence
 
-This project is licensed under the [MIT License](LICENSE).
+Ce projet est distribué sous licence [MIT](LICENSE).
